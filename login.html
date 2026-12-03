@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrar – EstoqueFácil</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./estoque.css">
+  <link rel="stylesheet" href="./login.css">
+</head>
+<body class="pagina-login">
+
+  <main class="login">
+    <p class="login-marca">EstoqueFácil</p>
+
+    <section class="login-caixa" aria-labelledby="login-titulo">
+      <h1 id="login-titulo">Entrar</h1>
+      <p class="login-subtitulo" id="login-subtitulo">Acesse o controle do seu estoque.</p>
+
+      <div id="login-aviso" class="aviso" hidden></div>
+
+      <form id="form-login" novalidate>
+        <div class="campo">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" name="email" autocomplete="username" required>
+        </div>
+
+        <div class="campo">
+          <label for="senha">Senha</label>
+          <input type="password" id="senha" name="senha" autocomplete="current-password" minlength="6" required>
+        </div>
+
+        <button type="submit" class="botao" id="btn-enviar">Entrar</button>
+      </form>
+
+      <div class="login-links">
+        <button type="button" class="link" id="btn-esqueci">Esqueci minha senha</button>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="login.js"></script>
+</body>
+</html>

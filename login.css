@@ -1,0 +1,48 @@
+/* login.css */
+.pagina-login {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+}
+
+.login {
+  width: 100%;
+  max-width: 400px;
+}
+
+.login-marca {
+  margin: 0 0 14px;
+  text-align: center;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--menu);
+}
+
+.login-caixa {
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  padding: 24px;
+}
+
+.login-subtitulo {
+  margin: 6px 0 18px;
+  color: var(--tinta-suave);
+  font-size: .92rem;
+}
+
+.login-caixa .botao {
+  width: 100%;
+  margin-top: 6px;
+}
+
+.login-links {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--linha);
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}

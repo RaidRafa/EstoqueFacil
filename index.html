@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Produtos – EstoqueFácil</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./estoque.css">
+</head>
+<body>
+
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <div class="app">
+    <header class="barra">
+      <p class="marca">EstoqueFácil</p>
+      <p class="barra-usuario"><span id="usuario-logado">Nome do usuário</span> <a href="#">Sair</a></p>
+    </header>
+
+    <main id="conteudo" class="principal">
+
+      <header class="topo">
+        <h1>Produtos</h1>
+        <a class="botao" href="#form-produto">Novo produto</a>
+      </header>
+
+      <!-- Resumo do estoque -->
+      <dl class="resumo" aria-label="Resumo do estoque">
+        <div>
+          <dt>Produtos cadastrados</dt>
+          <dd id="total-produtos">0</dd>
+        </div>
+        <div>
+          <dt>Unidades em estoque</dt>
+          <dd id="total-unidades">0</dd>
+        </div>
+        <div>
+          <dt>Valor em estoque</dt>
+          <dd id="valor-estoque">R$ 0,00</dd>
+        </div>
+        <div class="alerta">
+          <dt>Com estoque baixo</dt>
+          <dd id="total-baixo">0</dd>
+        </div>
+      </dl>
+
+      <div class="colunas">
+
+        <!-- Lista de produtos -->
+        <section class="lista" aria-labelledby="titulo-lista">
+          <h2 id="titulo-lista">Lista de produtos</h2>
+
+          <form class="filtros" id="form-filtros" role="search">
+            <div class="campo">
+              <label for="busca">Buscar</label>
+              <input type="search" id="busca" name="busca" placeholder="Nome ou código do produto">
+            </div>
+            <div class="campo">
+              <label for="filtro-categoria">Categoria</label>
+              <select id="filtro-categoria" name="categoria">
+                <option value="">Todas</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="filtro-status">Situação</label>
+              <select id="filtro-status" name="status">
+                <option value="">Todas</option>
+                <option value="em-estoque">Em estoque</option>
+                <option value="baixo">Estoque baixo</option>
+                <option value="sem-estoque">Sem estoque</option>
+              </select>
+            </div>
+            <button type="submit" class="botao secundario">Filtrar</button>
+          </form>
+
+          <div class="tabela-rolagem">
+            <table id="tabela-produtos">
+              <caption class="so-leitor">Produtos cadastrados no estoque</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Código</th>
+                  <th scope="col">Produto</th>
+                  <th scope="col">Categoria</th>
+                  <th scope="col" class="num">Qtd.</th>
+                  <th scope="col" class="num">Mínimo</th>
+                  <th scope="col" class="num">Preço</th>
+                  <th scope="col">Situação</th>
+                  <th scope="col"><span class="so-leitor">Ações</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td colspan="8">Carregando produtos…</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <nav class="paginacao" aria-label="Paginação">
+            <p id="paginacao-info">Carregando…</p>
+            <div>
+              <button type="button" class="botao secundario" id="btn-anterior" disabled>Anterior</button>
+              <button type="button" class="botao secundario" id="btn-proxima">Próxima</button>
+            </div>
+          </nav>
+        </section>
+
+        <!-- Painel lateral com os formulários -->
+        <div class="lateral">
+
+          <section class="painel" id="form-produto" aria-labelledby="titulo-produto">
+            <h2 id="titulo-produto">Cadastrar produto</h2>
+            <form id="form-cadastro" method="dialog">
+              <div class="campo">
+                <label for="nome">Nome do produto</label>
+                <input type="text" id="nome" name="nome" required>
+              </div>
+              <div class="duas">
+                <div class="campo">
+                  <label for="codigo">Código</label>
+                  <input type="text" id="codigo" name="codigo" required>
+                </div>
+                <div class="campo">
+                  <label for="categoria">Categoria</label>
+                  <input type="text" id="categoria" name="categoria" list="lista-categorias" autocomplete="off" required>
+                  <datalist id="lista-categorias"></datalist>
+                </div>
+              </div>
+              <div class="duas">
+                <div class="campo">
+                  <label for="quantidade">Quantidade inicial</label>
+                  <input type="number" id="quantidade" name="quantidade" min="0" step="1" value="0" required>
+                </div>
+                <div class="campo">
+                  <label for="minimo">Estoque mínimo</label>
+                  <input type="number" id="minimo" name="minimo" min="0" step="1" value="0" required>
+                </div>
+              </div>
+              <div class="campo">
+                <label for="preco">Preço de venda (R$)</label>
+                <input type="number" id="preco" name="preco" min="0" step="0.01" inputmode="decimal" required>
+              </div>
+              <button type="submit" class="botao">Salvar produto</button>
+            </form>
+          </section>
+
+          <section class="painel" aria-labelledby="titulo-mov">
+            <h2 id="titulo-mov">Registrar movimentação</h2>
+            <form id="form-movimentacao" method="dialog">
+              <div class="campo">
+                <label for="mov-produto">Produto</label>
+                <select id="mov-produto" name="produto" required>
+                  <option value="">Escolha um produto</option>
+                </select>
+              </div>
+              <fieldset class="tipo">
+                <legend>Tipo</legend>
+                <label><input type="radio" name="tipo" value="entrada" checked> Entrada</label>
+                <label><input type="radio" name="tipo" value="saida"> Saída</label>
+              </fieldset>
+              <div class="campo">
+                <label for="mov-qtd">Quantidade</label>
+                <input type="number" id="mov-qtd" name="quantidade" min="1" step="1" required>
+              </div>
+              <div class="campo">
+                <label for="mov-obs">Observação (opcional)</label>
+                <textarea id="mov-obs" name="observacao" rows="2"></textarea>
+              </div>
+              <button type="submit" class="botao">Registrar movimentação</button>
+            </form>
+          </section>
+
+          <section class="painel" aria-labelledby="titulo-alerta">
+            <h2 id="titulo-alerta">Precisam de reposição</h2>
+            <ul class="reposicao" id="lista-reposicao">
+              <li><span>Nenhum produto precisa de reposição.</span></li>
+            </ul>
+          </section>
+
+          <section class="painel" aria-labelledby="titulo-historico">
+            <h2 id="titulo-historico">Histórico de movimentações</h2>
+            <ul class="reposicao" id="lista-historico">
+              <li><span>Nenhuma movimentação registrada.</span></li>
+            </ul>
+          </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
